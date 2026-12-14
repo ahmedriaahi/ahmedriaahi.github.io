@@ -52,7 +52,7 @@ const FAQ = {
       r:'Ahmed développe des interfaces graphiques avec Qt6/PyQt. Chez WEMAKER, il a créé un GUI complet pour le système de calibration automatique de pièces imprimées 3D. 🖥️' },
     // Projets général
     { k:['projet','projects','réalisation','work','portfolio'],
-      r:'Ahmed a 6 projets majeurs :\n🦾 Bras Robotique 4DOF (MATLAB/Simscape)\n🤖 Robot Mobile SLAM (ROS2/Gazebo)\n✋ Reconnaissance Gestuelle (OpenCV)\n👤 Reconnaissance Utilisateurs (TensorFlow/Docker)\n📏 Mesure Distance ArUco (OpenCV)\n🚗 ANPR IoT — Détection d\'Infractions (YOLO+MQTT)\nClique sur un projet pour les détails !' },
+      r:'Ahmed a 7 projets majeurs :\n🦾 Bras Robotique 4DOF (MATLAB/Simscape)\n🤖 Robot Mobile SLAM (ROS2/Gazebo)\n✋ Reconnaissance Gestuelle (OpenCV)\n👤 Reconnaissance Utilisateurs (TensorFlow/Docker)\n📏 Mesure Distance ArUco (OpenCV)\n🚗 ANPR IoT — Détection d\'Infractions (YOLO+MQTT)\n🤖 AGV Autonome — Sécurité Industrielle (ROS2/YOLO)\nClique sur un projet pour les détails !' },
     // Bras robotique
     { k:['bras','arm','4dof','dof','robotic arm','simscape'],
       r:'🦾 Bras Robotique 4DOF : Ahmed a conçu et simulé un bras robotique à 4 degrés de liberté sous MATLAB/Simscape. Inclut la modélisation cinématique directe/inverse et l\'analyse dynamique des mouvements.\n→ github.com/ahmedriaahi/4DOF-Robotic-Arm-Simscape-MATLAB' },
@@ -68,6 +68,9 @@ const FAQ = {
     // ArUco
     { k:['aruco','marqueur','marker','distance','mesure','calibration caméra','camera calibration'],
       r:'📏 Mesure Distance ArUco : Système temps réel de détection et estimation de distance par marqueurs ArUco. Inclut la calibration caméra automatique. Projet en cours de développement 🚧' },
+    // AGV
+    { k:['agv','robot agv','sécurité industrielle','epi','equipement de protection','chute','roboflow','raspberry'],
+      r:'🤖 AGV Autonome — Sécurité Industrielle : robot 4 roues (châssis imprimé en 3D, plan SolidWorks) équipé d\'un LIDAR, d\'une caméra et de capteurs ultrasons, piloté par Raspberry Pi. Navigation SLAM sous ROS2, détection des EPI avec YOLO/Roboflow et prédiction de chute d\'objets.' },
     // ANPR
     { k:['anpr','plaque','immatriculation','infraction','sens interdit','nodered','node-red','mqtt','iot','esp32','easyocr','bytetrack','sqlite'],
       r:'🚗 ANPR IoT (nouveau projet) : Système complet de détection de véhicules en sens interdit et lecture automatique de plaques. YOLO + ByteTrack pour la détection, EasyOCR pour la lecture OCR (arabe+anglais), stockage SQLite, dashboard Node-RED via MQTT. Capteurs ESP32 intégrés (GPS, temp, gaz...).\n→ github.com/ahmedriaahi/ANPR_Infraction' },
@@ -117,10 +120,12 @@ const FAQ = {
       r:'Ahmed is an expert in computer vision with OpenCV and YOLOv8: gesture recognition, user identification, ArUco marker calibration and weed detection. 👁️' },
     { k:['slam','mapping','lidar','localization','autonomous navigation'],
       r:'Ahmed implemented SLAM gmapping under ROS2/Gazebo for the autonomous R.PX0 robot. It generates 2D maps and navigates autonomously with virtual LIDAR and multi-sensor fusion. 🗺️' },
+    { k:['agv','industrial safety','ppe','falling object','roboflow','raspberry'],
+      r:'🤖 Autonomous AGV — Industrial Safety: 4-wheel robot (3D-printed chassis, SolidWorks drawing) with LIDAR, camera and ultrasonic sensors, driven by a Raspberry Pi. SLAM navigation under ROS2, PPE detection with YOLO/Roboflow and falling-object prediction.' },
     { k:['anpr','license plate','infraction','wrong way','node-red','mqtt','iot','esp32','easyocr','bytetrack','sqlite'],
       r:'🚗 ANPR IoT (new project): Full IoT system for wrong-way vehicle detection and automatic license plate reading. YOLO + ByteTrack for detection, EasyOCR for OCR (Arabic+English), SQLite storage, Node-RED dashboard via MQTT. ESP32 sensors integrated (GPS, temp, gas...).\n→ github.com/ahmedriaahi/ANPR_Infraction' },
     { k:['project','projects','portfolio','work','realisation'],
-      r:'Ahmed\'s 6 major projects:\n🦾 4DOF Robotic Arm (MATLAB/Simscape)\n🤖 Mobile SLAM Robot (ROS2/Gazebo)\n✋ Gesture Recognition (OpenCV)\n👤 User Recognition (TensorFlow/Docker)\n📏 ArUco Distance Measurement (OpenCV)\n🚗 ANPR IoT Infraction System (YOLO+MQTT)' },
+      r:'Ahmed\'s 7 major projects:\n🦾 4DOF Robotic Arm (MATLAB/Simscape)\n🤖 Mobile SLAM Robot (ROS2/Gazebo)\n✋ Gesture Recognition (OpenCV)\n👤 User Recognition (TensorFlow/Docker)\n📏 ArUco Distance Measurement (OpenCV)\n🚗 ANPR IoT Infraction System (YOLO+MQTT)\n🤖 Autonomous AGV — Industrial Safety (ROS2/YOLO)' },
     { k:['wemaker','startup','3d printing','calibration','internship engineer'],
       r:'🏭 At WEMAKER (07–08/2026): Ahmed built an automatic calibration system for 3D printed parts. Output went from 7 to 95 parts/day (+1257%!) using computer vision and ArUco markers.' },
     { k:['certification','nvidia','azure','microsoft','cisco','coursera','stanford','delf'],
