@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed Riahi | Robotics & AI Engineer</title>
+  <meta name="description" content="Ahmed Riahi — Étudiant ingénieur en mécatronique spécialisé en robotique autonome, vision par ordinateur et IA embarquée.">
+  <meta name="keywords" content="Ahmed Riahi, Robotics, ROS2, Computer Vision, AI, SLAM, OpenCV, YOLOv8, Mechatronics">
+
+  <!-- ✅ FIX #9 : Open Graph / Twitter Card -->
+  <meta property="og:title" content="Ahmed Riahi | Robotics & AI Engineer">
+  <meta property="og:description" content="Étudiant ingénieur en mécatronique spécialisé en robotique autonome, vision par ordinateur et IA embarquée.">
+  <meta property="og:image" content="https://ahmedriaahi.github.io/assets/photo.jpg">
+  <meta property="og:url" content="https://ahmedriaahi.github.io">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ahmed Riahi | Robotics & AI Engineer">
+  <meta name="twitter:description" content="Étudiant ingénieur en mécatronique spécialisé en robotique autonome, vision par ordinateur et IA embarquée.">
+  <meta name="twitter:image" content="https://ahmedriaahi.github.io/assets/photo.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+
+  <!-- ✅ FIX #7 : Préconnexion Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+
+  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="lang-fr">
+
+<div id="progress-bar"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">~/ahmedriaahi</span>
+  <ul class="nav-links">
+    <li><a href="#education"><span data-lang="fr">Éducation</span><span data-lang="en">Education</span></a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience"><span data-lang="fr">Expérience</span><span data-lang="en">Experience</span></a></li>
+    <li><a href="#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a></li>
+    <li><a href="#certifications"><span data-lang="fr">Certifications</span><span data-lang="en">Certifications</span></a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="ctrl-btn" onclick="toggleLang()" id="lang-btn">EN</button>
+    <button class="ctrl-btn" onclick="toggleTheme()" id="theme-btn">☀️</button>
+    <!-- ✅ FIX #10 : Hamburger mobile -->
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ✅ FIX #10 : Menu mobile -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#education" onclick="closeMobileMenu()"><span data-lang="fr">Éducation</span><span data-lang="en">Education</span></a>
+  <a href="#skills" onclick="closeMobileMenu()">Skills</a>
+  <a href="#experience" onclick="closeMobileMenu()"><span data-lang="fr">Expérience</span><span data-lang="en">Experience</span></a>
+  <a href="#projects" onclick="closeMobileMenu()"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
+  <a href="#certifications" onclick="closeMobileMenu()">Certifications</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-left">
+    <!-- ✅ FIX #4 : loading="eager" pour la photo hero (visible immédiatement) -->
+    <img src="assets/photo.jpg" alt="Ahmed Riahi" class="hero-photo" loading="eager"
+      onerror="this.style.opacity='0.4';this.onerror=null;">
+  </div>
+  <div class="hero-right">
+    <div class="status"><span class="dot"></span>
+      <span data-lang="fr">Disponible — Stage de recherche, Alternance ou offre de travail</span>
+      <span data-lang="en">Available — Research Internship, Work-Study or Job offer</span>
+    </div>
+    <p class="hero-tag">Robotics & AI Engineer</p>
+    <h1><span class="glitch" data-text="Ahmed Riahi">Ahmed Riahi</span></h1>
+    <div class="typewriter"><span id="typewriter-text"></span><span class="cursor"></span></div>
+    <p class="hero-sub">
+      <span data-lang="fr">Étudiant ingénieur en mécatronique spécialisé en robotique autonome, vision par ordinateur et IA embarquée.</span>
+      <span data-lang="en">Mechatronics engineering student specialized in autonomous robotics, computer vision and embedded AI.</span>
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">
+        <span data-lang="fr">Voir mes projets</span><span data-lang="en">View projects</span>
+      </a>
+      <!-- ✅ FIX #8 : Bouton CV téléchargeable -->
+      <a href="assets/CV_Ahmed_Riahi.pdf" class="btn-cv" download aria-label="Télécharger le CV">
+        <i class="fas fa-download" style="font-size:0.85rem"></i>
+        <span data-lang="fr">Télécharger CV</span><span data-lang="en">Download CV</span>
+      </a>
+      <a href="#contact" class="btn-outline">
+        <span data-lang="fr">Me contacter</span><span data-lang="en">Contact me</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2 class="section-title fade-in"><span data-lang="fr">Parcours Académique</span><span data-lang="en">Academic Background</span></h2>
+  <div class="timeline">
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot"></div>
+      <div class="edu-card">
+        <div class="edu-bg" style="background-image:url('assets/esprit.jpg')"></div>
+        <div class="edu-content">
+          <p class="edu-year">2025 — <span data-lang="fr">En cours</span><span data-lang="en">Ongoing</span></p>
+          <p class="edu-title"><span data-lang="fr">Cycle Ingénieur — Électromécanique, Mécatronique</span><span data-lang="en">Engineering Cycle — Electromechanics, Mechatronics</span></p>
+          <p class="edu-school">ESPRIT — El Ghazella, Tunisie</p>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot"></div>
+      <div class="edu-card">
+        <div class="edu-bg" style="background-image:url('assets/iset.jpg')"></div>
+        <div class="edu-content">
+          <p class="edu-year">2023 — 2025</p>
+          <p class="edu-title"><span data-lang="fr">Master — Robotique Avancée & Intelligence Artificielle</span><span data-lang="en">Master — Advanced Robotics & Artificial Intelligence</span></p>
+          <p class="edu-school">ISET Bizerte, Tunisie</p>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot"></div>
+      <div class="edu-card">
+        <div class="edu-bg" style="background-image:url('assets/iset.jpg')"></div>
+        <div class="edu-content">
+          <p class="edu-year">2020 — 2023</p>
+          <p class="edu-title"><span data-lang="fr">Licence — Génie Électrique, Automatisme & Informatique Industrielle</span><span data-lang="en">Bachelor — Electrical Engineering & Industrial Automation</span></p>
+          <p class="edu-school">ISET Bizerte, Tunisie</p>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot"></div>
+      <div class="edu-card">
+        <div class="edu-bg" style="background-image:url('assets/lycee.jpg')"></div>
+        <div class="edu-content">
+          <p class="edu-year">2019 — 2020</p>
+          <p class="edu-title"><span data-lang="fr">Baccalauréat Mathématiques</span><span data-lang="en">High School Diploma — Mathematics</span></p>
+          <p class="edu-school">Bizerte, Tunisie</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title fade-in">Stack Technique</h2>
+  <div class="skills-categories">
+    <div class="skill-category fade-in">
+      <h4>Frameworks & Libs</h4>
+      <div class="skills-icons">
+        <div class="skill-icon"><img src="assets/ros.png" alt="ROS" loading="lazy"><span>ROS2</span></div>
+        <div class="skill-icon"><i class="devicon-opencv-plain colored"></i><span>OpenCV</span></div>
+        <div class="skill-icon"><i class="devicon-tensorflow-original colored"></i><span>TensorFlow</span></div>
+      </div>
+    </div>
+    <div class="skill-category fade-in">
+      <h4><span data-lang="fr">Langages</span><span data-lang="en">Languages</span></h4>
+      <div class="skills-icons">
+        <div class="skill-icon"><i class="devicon-python-plain colored"></i><span>Python</span></div>
+        <div class="skill-icon"><i class="devicon-cplusplus-plain colored"></i><span>C++</span></div>
+        <div class="skill-icon"><i class="devicon-matlab-plain colored"></i><span>MATLAB</span></div>
+        <div class="skill-icon"><i class="devicon-c-plain colored"></i><span>C</span></div>
+      </div>
+    </div>
+    <div class="skill-category fade-in">
+      <h4><span data-lang="fr">Outils & Interfaces</span><span data-lang="en">Tools & Interfaces</span></h4>
+      <div class="skills-icons">
+        <div class="skill-icon"><i class="devicon-docker-plain colored"></i><span>Docker</span></div>
+        <div class="skill-icon"><i class="devicon-qt-original colored"></i><span>Qt6</span></div>
+        <div class="skill-icon"><i class="devicon-vscode-plain colored"></i><span>VS Code</span></div>
+        <div class="skill-icon"><i class="devicon-github-original colored"></i><span>GitHub</span></div>
+        <div class="skill-icon"><i class="devicon-linux-plain colored"></i><span>Linux</span></div>
+      </div>
+    </div>
+    <div class="skill-category fade-in">
+      <h4>Simulation & CAD</h4>
+      <div class="skills-icons">
+        <div class="skill-icon"><img src="assets/sw.png" alt="SolidWorks" loading="lazy"><span>SolidWorks</span></div>
+        <div class="skill-icon"><span style="font-size:1.8rem">⚙️</span><span>Gazebo</span></div>
+        <div class="skill-icon"><span style="font-size:1.8rem">🤖</span><span>RViz</span></div>
+        <div class="skill-icon"><span style="font-size:1.8rem">🌐</span><span>Webots</span></div>
+      </div>
+    </div>
+    <div class="skill-category fade-in">
+      <h4>IoT & Protocoles</h4>
+      <div class="skills-icons">
+        <div class="skill-icon"><span style="font-size:1.8rem">📡</span><span>MQTT</span></div>
+        <div class="skill-icon"><span style="font-size:1.8rem">🔴</span><span>Node-RED</span></div>
+        <div class="skill-icon"><span style="font-size:1.8rem">⚡</span><span>ESP32</span></div>
+        <div class="skill-icon"><span style="font-size:1.8rem">🗄️</span><span>SQLite</span></div>
+        <div class="skill-icon"><span style="font-size:1.8rem">🔤</span><span>EasyOCR</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2 class="section-title fade-in"><span data-lang="fr">Expérience Professionnelle</span><span data-lang="en">Professional Experience</span></h2>
+  <div class="exp-list">
+    <div class="exp-card fade-in" onclick="openModal('wemaker')">
+      <div class="exp-header">
+        <div><p class="exp-title"><span data-lang="fr">Stage Ingénieur</span><span data-lang="en">Engineering Internship</span></p><p class="exp-company">WEMAKER (Startup)</p></div>
+        <span class="exp-date">07/2026 – 08/2026</span>
+      </div>
+      <p class="exp-arrow"><span data-lang="fr">→ Cliquer pour voir les détails & photos</span><span data-lang="en">→ Click to see details & photos</span></p>
+    </div>
+    <div class="exp-card fade-in" onclick="openModal('iset')">
+      <div class="exp-header">
+        <div><p class="exp-title"><span data-lang="fr">Mémoire de fin d'études</span><span data-lang="en">Final Year Thesis</span></p><p class="exp-company">ISET Bizerte</p></div>
+        <span class="exp-date">02/2025 – 06/2025</span>
+      </div>
+      <p class="exp-arrow"><span data-lang="fr">→ Cliquer pour voir les détails & photos</span><span data-lang="en">→ Click to see details & photos</span></p>
+    </div>
+    <div class="exp-card fade-in" onclick="openModal('techpower')">
+      <div class="exp-header">
+        <div><p class="exp-title"><span data-lang="fr">Stage de Fin d'Études</span><span data-lang="en">Final Year Internship</span></p><p class="exp-company">Tech Power Electronics Group</p></div>
+        <span class="exp-date">03/2023 – 05/2023</span>
+      </div>
+      <p class="exp-arrow"><span data-lang="fr">→ Cliquer pour voir les détails & photos</span><span data-lang="en">→ Click to see details & photos</span></p>
+    </div>
+    <div class="exp-card fade-in" onclick="openModal('techpower2')">
+      <div class="exp-header">
+        <div><p class="exp-title"><span data-lang="fr">Stage de Perfectionnement</span><span data-lang="en">Improvement Internship</span></p><p class="exp-company">Tech Power Electronics Group</p></div>
+        <span class="exp-date">01/2022 – 02/2022</span>
+      </div>
+      <p class="exp-arrow"><span data-lang="fr">→ Cliquer pour voir les détails & photos</span><span data-lang="en">→ Click to see details & photos</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title fade-in"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></h2>
+  <div class="projects-grid">
+    <div class="project-card fade-in" onclick="openModal('arm')">
+      <video class="project-thumb-video" muted loop playsinline
+        onmouseenter="this.play()" onmouseleave="this.pause();this.currentTime=0;"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <source src="https://github.com/ahmedriaahi/4DOF-Robotic-Arm-Simscape-MATLAB/raw/main/Simulation/VID_20260519_151532.mp4" type="video/mp4">
+      </video>
+      <div class="project-thumb-placeholder" style="display:none">🦾</div>
+      <div class="project-body">
+        <h3><span data-lang="fr">Bras Robotique 4DOF</span><span data-lang="en">4DOF Robotic Arm</span></h3>
+        <p><span data-lang="fr">Contrôle et simulation dynamique sous MATLAB/Simscape.</span><span data-lang="en">Control and dynamic simulation under MATLAB/Simscape.</span></p>
+        <div class="tags"><span class="tag">MATLAB</span><span class="tag">Simscape</span></div>
+      </div>
+    </div>
+    <div class="project-card fade-in" onclick="openModal('slam')">
+      <!-- ✅ FIX #4 : lazy loading -->
+      <img src="assets/slam1.png" alt="Robot SLAM" class="project-thumb" loading="lazy" onerror="this.style.display='none'">
+      <div class="project-body">
+        <h3>Robot Mobile SLAM</h3>
+        <p><span data-lang="fr">Navigation autonome avec SLAM gmapping sous Gazebo/RViz.</span><span data-lang="en">Autonomous navigation with SLAM gmapping under Gazebo/RViz.</span></p>
+        <div class="tags"><span class="tag">ROS2</span><span class="tag">Gazebo</span><span class="tag">SLAM</span></div>
+      </div>
+    </div>
+    <div class="project-card fade-in" onclick="openModal('gesture')">
+      <img src="assets/geste.jpg" alt="Reconnaissance Gestuelle" class="project-thumb" loading="lazy" onerror="this.style.display='none'">
+      <div class="project-body">
+        <h3><span data-lang="fr">Reconnaissance Gestuelle</span><span data-lang="en">Gesture Recognition</span></h3>
+        <p><span data-lang="fr">Détection des doigts en temps réel par vision artificielle.</span><span data-lang="en">Real-time finger detection using computer vision.</span></p>
+        <div class="tags"><span class="tag">OpenCV</span><span class="tag">Python</span></div>
+      </div>
+    </div>
+    <div class="project-card fade-in" onclick="openModal('user')">
+      <img src="assets/user1.png" alt="User Recognition" class="project-thumb" loading="lazy" onerror="this.style.display='none'">
+      <div class="project-body">
+        <h3><span data-lang="fr">Reconnaissance Utilisateurs</span><span data-lang="en">User Recognition</span></h3>
+        <p><span data-lang="fr">Identification en temps réel via TensorFlow et Docker.</span><span data-lang="en">Real-time identification via TensorFlow and Docker.</span></p>
+        <div class="tags"><span class="tag">TensorFlow</span><span class="tag">Docker</span></div>
+      </div>
+    </div>
+    <div class="project-card fade-in" onclick="openModal('aruco')">
+      <video class="project-thumb-video" muted loop playsinline
+        onmouseenter="this.play()" onmouseleave="this.pause();this.currentTime=0;"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <source src="https://github.com/ahmedriaahi/ahmedriaahi.github.io/raw/main/assets/VID_20260630_123937_1.mp4" type="video/mp4">
+      </video>
+      <div class="project-thumb-placeholder" style="display:none">📏</div>
+      <div class="project-body">
+        <h3><span data-lang="fr">Mesure Distance ArUco</span><span data-lang="en">ArUco Distance Measurement</span></h3>
+        <p><span data-lang="fr">Détection et estimation de distance par marqueurs ArUco.</span><span data-lang="en">Distance estimation using ArUco markers.</span></p>
+        <div class="tags"><span class="tag">OpenCV</span><span class="tag">ArUco</span><span class="tag">Python</span></div>
+      </div>
+    </div>
+
+    <div class="project-card fade-in" onclick="openModal('anpr')">
+      <video class="project-thumb-video" muted loop playsinline
+        onmouseenter="this.play()" onmouseleave="this.pause();this.currentTime=0;"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <source src="https://github.com/ahmedriaahi/ANPR_Infraction/raw/main/preuves/Node-RED%20Dashboard.mp4" type="video/mp4">
+      </video>
+      <div class="project-thumb-placeholder" style="display:none">🚗</div>
+      <div class="project-body">
+        <h3><span data-lang="fr">ANPR — Détection d'Infractions</span><span data-lang="en">ANPR — Infraction Detection</span></h3>
+        <p><span data-lang="fr">Détection sens interdit, lecture de plaques YOLO+EasyOCR, dashboard Node-RED via MQTT.</span><span data-lang="en">Wrong-way detection, license plate reading with YOLO+EasyOCR, Node-RED dashboard via MQTT.</span></p>
+        <div class="tags"><span class="tag">YOLOv8</span><span class="tag">EasyOCR</span><span class="tag">MQTT</span><span class="tag">Node-RED</span><span class="tag">IoT</span><span class="tag">ESP32</span></div>
+      </div>
+    </div>
+
+    <div class="project-card fade-in" onclick="openModal('agv')">
+      <img src="assets/AGV2.jpg" alt="AGV autonome" class="project-thumb" loading="lazy" onerror="this.style.display='none'">
+      <div class="project-body">
+        <h3><span data-lang="fr">AGV Autonome — Sécurité Industrielle</span><span data-lang="en">Autonomous AGV — Industrial Safety</span></h3>
+        <p><span data-lang="fr">Robot AGV avec LIDAR et caméra : navigation SLAM sous ROS2 et détection d'EPI par YOLO.</span><span data-lang="en">AGV robot with LIDAR and camera: SLAM navigation under ROS2 and PPE detection with YOLO.</span></p>
+        <div class="tags"><span class="tag">ROS2</span><span class="tag">YOLO</span><span class="tag">SLAM</span><span class="tag">Raspberry Pi</span><span class="tag">SolidWorks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <h2 class="section-title fade-in"><span data-lang="fr">Certifications</span><span data-lang="en">Certifications</span></h2>
+  <div class="cert-grid">
+    <div class="cert-card fade-in" onclick="openCert('Gen_AI.jpeg','NVIDIA — Generative AI with Diffusion Models','NVIDIA · Nov 2026','https://learn.nvidia.com/certificates?id=Bah3OJmARWi6ak7lAvVjag')">
+      <div class="cert-badge" style="background:linear-gradient(135deg,#76b900,#3f6600)"><i class="fas fa-wand-magic-sparkles" style="font-size:2rem;color:white"></i></div>
+      <div class="cert-info"><p class="cert-title">Generative AI with Diffusion Models</p><p class="cert-issuer">NVIDIA · Certificate of Competency</p><p class="cert-date">Nov 2026</p></div>
+      <div class="cert-arrow">→</div>
+    </div>
+    <div class="cert-card fade-in" onclick="openCert('cert_nvida.png','NVIDIA — Applications of AI for Predictive Maintenance','NVIDIA · Oct 2026','')">
+      <div class="cert-badge" style="background:linear-gradient(135deg,#76b900,#3f6600)"><i class="fas fa-microchip" style="font-size:2rem;color:white"></i></div>
+      <div class="cert-info"><p class="cert-title">AI for Predictive Maintenance</p><p class="cert-issuer">NVIDIA · Certificate of Competency</p><p class="cert-date">Oct 2026</p></div>
+      <div class="cert-arrow">→</div>
+    </div>
+    <div class="cert-card fade-in" onclick="openCert('cert_azure.jpg','Microsoft Certified — Azure AI Fundamentals','Microsoft · Avril 2024','verify.certiport.com: wmEyw-48DB')">
+      <div class="cert-badge" style="background:linear-gradient(135deg,#0078d4,#005a9e)"><i class="fab fa-microsoft" style="font-size:2rem;color:white"></i></div>
+      <div class="cert-info"><p class="cert-title">Azure AI Fundamentals</p><p class="cert-issuer">Microsoft Certified</p><p class="cert-date">Avril 2024</p></div>
+      <div class="cert-arrow">→</div>
+    </div>
+    <div class="cert-card fade-in" onclick="openCert('cert_cyber.png','Cisco — Introduction to Cybersecurity','Cisco Networking Academy · Nov 2024','')">
+      <div class="cert-badge" style="background:linear-gradient(135deg,#1ba0d7,#005073)"><i class="fas fa-shield-alt" style="font-size:2rem;color:white"></i></div>
+      <div class="cert-info"><p class="cert-title">Introduction to Cybersecurity</p><p class="cert-issuer">Cisco Networking Academy</p><p class="cert-date">Nov 2024</p></div>
+      <div class="cert-arrow">→</div>
+    </div>
+    <div class="cert-card fade-in" onclick="openCert('cert_ml.png','Machine Learning Specialization','Coursera · Stanford University & DeepLearning.AI · Jul 2024','https://coursera.org/verify/specialization/EM4ASTBNFJT')">
+      <div class="cert-badge" style="background:linear-gradient(135deg,#8B0000,#cc0000)"><span style="font-size:1.2rem;color:white;font-weight:700">Stanford</span></div>
+      <div class="cert-info"><p class="cert-title">Machine Learning Specialization</p><p class="cert-issuer">Coursera · Stanford & DeepLearning.AI</p><p class="cert-date">Jul 2024 · 3 cours</p></div>
+      <div class="cert-arrow">→</div>
+    </div>
+    <div class="cert-card fade-in" onclick="openCert('cert_ml1.png','Supervised Machine Learning: Regression & Classification','Coursera · Stanford University & DeepLearning.AI · Jun 2024','https://coursera.org/verify/KAUAD8E2GWXT')">
+      <div class="cert-badge" style="background:linear-gradient(135deg,#2d6a4f,#1b4332)"><i class="fas fa-brain" style="font-size:2rem;color:white"></i></div>
+      <div class="cert-info"><p class="cert-title">Supervised Machine Learning</p><p class="cert-issuer">Coursera · Stanford & DeepLearning.AI</p><p class="cert-date">Jun 2024</p></div>
+      <div class="cert-arrow">→</div>
+    </div>
+    <div class="cert-card fade-in" onclick="openCert('cert_ml2.png','Advanced Learning Algorithms','Coursera · Stanford University & DeepLearning.AI · Jul 2024','https://coursera.org/verify/T9P82PPU7YSW')">
+      <div class="cert-badge" style="background:linear-gradient(135deg,#6a0572,#4a0352)"><i class="fas fa-network-wired" style="font-size:2rem;color:white"></i></div>
+      <div class="cert-info"><p class="cert-title">Advanced Learning Algorithms</p><p class="cert-issuer">Coursera · Stanford & DeepLearning.AI</p><p class="cert-date">Jul 2024</p></div>
+      <div class="cert-arrow">→</div>
+    </div>
+    <div class="cert-card fade-in" onclick="openCert('cert_ml3.png','Unsupervised Learning, Recommenders, Reinforcement Learning','Coursera · Stanford University & DeepLearning.AI · Jul 2024','https://coursera.org/verify/YPTMBW4GTWHF')">
+      <div class="cert-badge" style="background:linear-gradient(135deg,#e67e22,#d35400)"><i class="fas fa-robot" style="font-size:2rem;color:white"></i></div>
+      <div class="cert-info"><p class="cert-title">Unsupervised Learning & RL</p><p class="cert-issuer">Coursera · Stanford & DeepLearning.AI</p><p class="cert-date">Jul 2024</p></div>
+      <div class="cert-arrow">→</div>
+    </div>
+    <div class="cert-card fade-in" onclick="openCert('cert_DELF.jpg','DELF B2 — Diplôme d\'Études en Langue Française','France Éducation International · Sep 2023','')">
+      <div class="cert-badge" style="background:linear-gradient(135deg,#002395,#ED2939)"><i class="fas fa-language" style="font-size:2rem;color:white"></i></div>
+      <div class="cert-info"><p class="cert-title">DELF B2</p><p class="cert-issuer">France Éducation International</p><p class="cert-date">Sep 2023</p></div>
+      <div class="cert-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERT MODAL -->
+<div class="cert-overlay" id="cert-overlay" onclick="if(event.target===this)closeCert()">
+  <div class="cert-modal">
+    <div class="cert-modal-header">
+      <h2 id="cert-modal-title"></h2>
+      <button class="modal-close" onclick="closeCert()" aria-label="Fermer">×</button>
+    </div>
+    <div class="cert-modal-body">
+      <img id="cert-modal-img" src="" alt="Certificate" style="width:100%;border-radius:8px;border:1px solid var(--border);" loading="lazy">
+      <p id="cert-modal-issuer" style="color:var(--muted);font-size:0.9rem;margin-top:1rem;"></p>
+      <a id="cert-modal-link" href="#" target="_blank" class="modal-link" style="display:none;margin-top:0.75rem;" rel="noopener">→ Vérifier le certificat</a>
+    </div>
+  </div>
+</div>
+
+<!-- GITHUB STATS -->
+<section style="text-align:center">
+  <h2 class="section-title fade-in">GitHub Stats</h2>
+  <div class="stats-grid">
+    <div class="stat-card fade-in"><div class="stat-value" id="gh-repos">—</div><div class="stat-label">Repositories</div></div>
+    <div class="stat-card fade-in"><div class="stat-value" id="gh-followers">—</div><div class="stat-label">Followers</div></div>
+    <div class="stat-card fade-in"><div class="stat-value" id="gh-following">—</div><div class="stat-label">Following</div></div>
+    <div class="stat-card fade-in"><div class="stat-value" id="gh-stars">—</div><div class="stat-label">Stars</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title fade-in"><span data-lang="fr">Me Contacter</span><span data-lang="en">Get in Touch</span></h2>
+  <div class="contact-box fade-in">
+    <p><span data-lang="fr">Disponible pour un stage de recherche, une alternance ou une offre de travail — opportunités nationales et internationales.</span>
+    <span data-lang="en">Available for a research internship, work-study program or job offer — national and international opportunities.</span></p>
+    <div class="contact-icons">
+      <a href="mailto:ahmed.riahi@esprit.tn" class="contact-icon" aria-label="Email">
+        <i class="fas fa-envelope" style="color:#6366f1"></i><span>Email</span>
+      </a>
+      <a href="https://linkedin.com/in/riahi-ahmed" class="contact-icon" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <i class="fab fa-linkedin" style="color:#0077b5"></i><span>LinkedIn</span>
+      </a>
+      <a href="https://github.com/ahmedriaahi" class="contact-icon" target="_blank" rel="noopener" aria-label="GitHub">
+        <i class="fab fa-github"></i><span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><span data-lang="fr">Conçu & développé par</span><span data-lang="en">Designed & built by</span> <span style="color:var(--accent2)">Ahmed Riahi</span> · 2026</p>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title"></h2>
+      <button class="modal-close" onclick="closeModal()" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-gallery" id="modal-gallery"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-tags" id="modal-tags"></div>
+      <div class="modal-links" id="modal-links"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<button id="chatbot-btn" onclick="toggleChat()" aria-label="Ouvrir le chatbot">🤖</button>
+<div id="chatbot" role="dialog" aria-label="Chatbot Ahmed Riahi">
+  <div class="chat-header">
+    <span>🤖 <span data-lang="fr">Posez une question</span><span data-lang="en">Ask about Ahmed</span></span>
+    <button class="chat-close" onclick="toggleChat()" aria-label="Fermer le chatbot">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot" id="chat-welcome">
+      <span data-lang="fr">Bonjour ! Posez-moi une question sur les compétences, projets ou expériences d'Ahmed 👋</span>
+      <span data-lang="en">Hi! Ask me anything about Ahmed's skills, projects or experience! 👋</span>
+    </div>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chat-input"
+      placeholder="Posez une question..."
+      onkeypress="if(event.key==='Enter')sendMsg()"
+      aria-label="Message au chatbot">
+    <button class="chat-send" onclick="sendMsg()" aria-label="Envoyer">→</button>
+  </div>
+</div>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
+
+<!-- ══ DASHBOARD PRIVÉ — Shift+S ══ -->
+<div id="dash-overlay" role="dialog" aria-modal="true" aria-label="Dashboard privé">
+  <div id="dash-box">
+    <div id="dash-header">
+      <h2>📊 Dashboard Visites</h2>
+      <button id="dash-close" onclick="closeDash()" aria-label="Fermer">×</button>
+    </div>
+    <div id="dash-body">
+      <div id="pin-screen">
+        <div class="lock-icon">🔐</div>
+        <p>Accès réservé · Entre ton code secret</p>
+        <input id="pin-input" type="password" placeholder="••••••••••••••••••" autocomplete="off"
+          onkeypress="if(event.key==='Enter')checkPin()" aria-label="Code secret">
+        <button id="pin-btn" onclick="checkPin()">Accéder →</button>
+        <div id="pin-error"></div>
+        <p id="pin-hint">Shift + S · Échap pour fermer</p>
+      </div>
+      <div id="stats-screen">
+        <div class="dstat-row">
+          <div class="dstat-box"><div class="dstat-num" id="ds-total">—</div><div class="dstat-lbl">Visites totales</div></div>
+          <div class="dstat-box g"><div class="dstat-num" id="ds-today">—</div><div class="dstat-lbl">Aujourd'hui</div></div>
+          <div class="dstat-box p"><div class="dstat-num" id="ds-week">—</div><div class="dstat-lbl">Cette semaine</div></div>
+          <div class="dstat-box"><div class="dstat-num" id="ds-last">—</div><div class="dstat-lbl">Dernière visite</div></div>
+        </div>
+        <div class="chart-section">
+          <p class="chart-lbl">📈 7 derniers jours</p>
+          <div class="chart-bars" id="ds-chart"></div>
+        </div>
+        <div class="visits-section">
+          <p class="chart-lbl">🕐 Dernières visites</p>
+          <div id="ds-log"></div>
+        </div>
+        <div class="dash-actions">
+          <button id="logout-btn" onclick="dashLogout()">↩ Déconnexion</button>
+          <button id="reset-btn" onclick="dashReset()">🗑 Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/chatbot.js?v=2"></script>
+<script src="assets/js/dashboard.js?v=2"></script>
+</body>
+</html>
